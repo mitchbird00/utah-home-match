@@ -57,3 +57,7 @@ Source: [U.S. Census Bureau, Utah incorporated places, 2020 Census](https://tige
 - `npm run db:migrate` — apply committed Prisma migrations
 - `npm run db:seed` — upsert the supported Utah cities and area scores
 
+## Try the interactive demo
+
+Open `public/demo.html` directly in a browser to try the client questionnaire and area match results without setting up authentication or a database. The demo uses sample values, stays in the browser, and does not save or send answers. It is a UX preview; the realtor dashboard and persistent client workflows require the configured app services described above.
+

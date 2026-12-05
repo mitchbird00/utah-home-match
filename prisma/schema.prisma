@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  REALTOR
+  ADMIN
+}
+
+enum ClientStatus {
+  INVITED
+  IN_PROGRESS
+  COMPLETE
+}
+
+enum ReportStatus {
+  PENDING
+  READY
+  FAILED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  clerkId   String   @unique
+  email     String   @unique
+  name      String?
+  role      UserRole @default(REALTOR)
+  realtor   Realtor?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Realtor {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  brokerage   String?
+  phone       String?
+  brandColor  String   @default("#137c69")
+  logoUrl     String?
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clients     Client[]
+  createdAt   DateTime @default(now())
+}
+
+model Client {
+  id          String       @id @default(cuid())
+  realtorId   String
+  name        String?
+  email       String?
+  tokenHash   String       @unique
+  status      ClientStatus @default(INVITED)
+  tokenExpiresAt DateTime
+  invitedAt   DateTime     @default(now())
+  completedAt DateTime?
+  realtor     Realtor      @relation(fields: [realtorId], references: [id], onDelete: Cascade)
+  response    QuestionnaireResponse?
+  reports     Report[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  @@index([realtorId, status])
+}
+
+model QuestionnaireResponse {
+  id            String   @id @default(cuid())
+  clientId      String   @unique
+  minPrice      Int?
+  maxPrice      Int?
+  monthlyTarget Int?
+  downPayment   Int?
+  annualIncome  Int?
+  workLocation  String?
+  workZip       String?
+  maxCommuteMin Int?
+  maxCommuteMi  Float?
+  remoteDays    Int?
+  workDays      Int      @default(5)
+  mpg           Float?
+  fuelCost      Float?
+  propertyTypes String[] @default([])
+  minSqft       Int?
+  maxSqft       Int?
+  minBeds       Float?
+  maxBeds       Float?
+  minBaths      Float?
+  maxBaths      Float?
+  minLotSqft    Int?
+  maxLotSqft    Int?
+  client        Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  locations     LocationPreference[]
+  lifestyle     LifestyleScore?
+  recommendations Recommendation[]
+  commute       CommuteAnalysis?
+  updatedAt     DateTime @updatedAt
+  createdAt     DateTime @default(now())
+}
+
+model LocationPreference {
+  id         String @id @default(cuid())
+  responseId String
+  kind       String
+  value      String
+  rank       Int
+  response   QuestionnaireResponse @relation(fields: [responseId], references: [id], onDelete: Cascade)
+  @@unique([responseId, kind, value])
+  @@index([responseId, kind, rank])
+}
+
+model LifestyleScore {
+  id           String @id @default(cuid())
+  responseId   String @unique
+  schools      Int
+  family       Int
+  nightlife    Int
+  walkability  Int
+  transit      Int
+  outdoors     Int
+  quiet        Int
+  shopping     Int
+  dining       Int
+  safety       Int
+  response     QuestionnaireResponse @relation(fields: [responseId], references: [id], onDelete: Cascade)
+}
+
+model CommuteAnalysis {
+  id            String @id @default(cuid())
+  responseId    String @unique
+  propertyAPrice Int?
+  propertyBPrice Int?
+  distanceAMi   Float?
+  distanceBMi   Float?
+  monthlyFuelA  Float?
+  monthlyFuelB  Float?
+  annualFuelA   Float?
+  annualFuelB   Float?
+  fiveYearNet   Float?
+  response      QuestionnaireResponse @relation(fields: [responseId], references: [id], onDelete: Cascade)
+  updatedAt     DateTime @updatedAt
+}
+
+model UtahArea {
+  id            String @id @default(cuid())
+  city          String @unique
+  county        String
+  population    Int
+  populationYear Int @default(2020)
+  schools       Int
+  family        Int
+  nightlife     Int
+  walkability  Int
+  transit       Int
+  outdoors      Int
+  quiet         Int
+  shopping      Int
+  dining        Int
+  safety        Int
+  commuteScore  Int
+  medianHome    Int?
+  latitude      Float?
+  longitude     Float?
+  scoreNote     String @default("Directional editorial score; verify locally.")
+}
+
+model Recommendation {
+  id          String @id @default(cuid())
+  responseId  String
+  kind        String
+  title       String
+  explanation String
+  score       Float
+  metadata    Json?
+  response    QuestionnaireResponse @relation(fields: [responseId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  @@index([responseId, score])
+}
+
+model Report {
+  id        String       @id @default(cuid())
+  clientId  String
+  status    ReportStatus @default(PENDING)
+  fileUrl   String?
+  error     String?
+  client    Client       @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  createdAt DateTime     @default(now())
+}
+
+model RateLimitBucket {
+  key       String   @id
+  hits      Int      @default(0)
+  resetAt   DateTime
+  updatedAt DateTime @updatedAt
+  @@index([resetAt])
+}

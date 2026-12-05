@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+export default function NotFound() { return <main className="grid min-h-screen place-items-center bg-[#f5f7f4] px-5"><section className="panel max-w-md p-8 text-center"><div className="eyebrow">Link unavailable</div><h1 className="mt-3 text-2xl font-bold">This page may have expired.</h1><p className="mt-2 text-sm leading-6 text-slate-500">Ask your realtor for a fresh invitation if you still need to complete your profile.</p><Link className="btn btn-secondary mt-5" href="/"><ArrowLeft size={16}/> Go to home</Link></section></main>; }

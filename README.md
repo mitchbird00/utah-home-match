@@ -66,3 +66,7 @@ Open `public/demo.html` directly in a browser to try the client questionnaire an
 The match results rank named neighborhoods in Salt Lake City, Sandy, Provo, and Ogden, with city-wide results for other supported areas. Neighborhood names follow municipal maps and planning resources: [Salt Lake City community boundaries](https://www.slc.gov/mayor/home/community-outreach/community-council-boundaries/), [Provo Neighborhood District Program](https://www.provo.gov/282/Neighborhood-District-Program), [Sandy City area plans](https://sandy.utah.gov/area-master-plans), and [Ogden City Neighborhood Guide](https://bids.ogdencity.com/DocumentCenter/View/8257/Neighborhood-Guide-PDF).
 
 Neighborhood lifestyle ratings and map points are directional editorial estimates. Map points are approximate reference locations, not neighborhood boundaries. Budget ranking uses the parent city's broad price signal, not a current neighborhood-level market estimate. Confirm local details with current sources and your realtor.
+
+## Host the interactive demo without Vercel
+
+The GitHub Actions workflow at `.github/workflows/publish-demo.yml` publishes only `public/demo.html` as a static GitHub Pages site. In repository Settings → Pages, set Source to GitHub Actions once. After the workflow succeeds, share `https://mitchbird00.github.io/utah-home-match/`. This static demo needs no database or sign-in. It does not host the full realtor dashboard or persistent workflows.

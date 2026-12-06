@@ -16,9 +16,9 @@ export function AreaMap({ matches }: { matches: AreaMatch[] }) {
       map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "top-right");
       matches.forEach((match, index) => {
         const marker = document.createElement("div"); marker.className = "area-marker";
-        marker.textContent = String(index + 1); marker.setAttribute("aria-label", `${index + 1}. ${match.area.city}`);
+        marker.textContent = String(index + 1); marker.setAttribute("aria-label", `${index + 1}. ${match.name}, ${match.area.city}`);
         marker.style.cssText = "width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#137c69;color:#fff;border:2px solid #fff;font:700 12px sans-serif;box-shadow:0 2px 8px #0003";
-        new mapboxgl.Marker(marker).setLngLat([match.area.longitude, match.area.latitude]).setPopup(new mapboxgl.Popup({ offset: 18 }).setText(`${index + 1}. ${match.area.city} · ${match.score}/10 fit`)).addTo(map!);
+        new mapboxgl.Marker(marker).setLngLat([match.area.longitude, match.area.latitude]).setPopup(new mapboxgl.Popup({ offset: 18 }).setText(`${index + 1}. ${match.name}, ${match.area.city} · ${match.score}/10 fit`)).addTo(map!);
       });
     });
     return () => { cancelled = true; map?.remove(); };

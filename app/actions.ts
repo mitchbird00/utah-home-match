@@ -51,7 +51,7 @@ export async function submitQuestionnaire(token: string, formData: FormData) {
       propertyTypes: d.propertyTypes, minSqft: d.minSqft, maxSqft: d.maxSqft, minBeds: d.minBeds, maxBeds: d.maxBeds, minBaths: d.minBaths, maxBaths: d.maxBaths, minLotSqft: d.minLotSqft, maxLotSqft: d.maxLotSqft,
       locations: { deleteMany: {}, create: [...d.counties.map((value, i) => ({ kind: "county", value, rank: i + 1 })), ...d.cities.map((value, i) => ({ kind: "city", value, rank: i + 1 })), ...d.zips.map((value, i) => ({ kind: "zip", value, rank: i + 1 }))] },
       lifestyle: { upsert: { create: d.lifestyle, update: d.lifestyle } },
-      recommendations: { deleteMany: {}, create: recommendations.map(r => ({ kind: "area", title: r.area.city, explanation: r.reasons.join(". ") + ".", score: r.score, metadata: { county: r.area.county } })) },
+      recommendations: { deleteMany: {}, create: recommendations.map(r => ({ kind: r.neighborhood ? "neighborhood" : "area", title: r.name, explanation: r.reasons.join(". ") + ".", score: r.score, metadata: { city: r.area.city, county: r.area.county, sourceUrl: r.neighborhood?.sourceUrl ?? null } })) },
     } });
     await tx.client.update({ where: { id: client.id }, data: { name: d.name, email: d.email, status: "COMPLETE", completedAt: new Date() } });
   });

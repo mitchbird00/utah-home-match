@@ -61,3 +61,8 @@ Source: [U.S. Census Bureau, Utah incorporated places, 2020 Census](https://tige
 
 Open `public/demo.html` directly in a browser to try the client questionnaire and area match results without setting up authentication or a database. The demo uses sample values, stays in the browser, and does not save or send answers. It is a UX preview; the realtor dashboard and persistent client workflows require the configured app services described above.
 
+## Neighborhood suggestions
+
+The match results rank named neighborhoods in Salt Lake City, Sandy, Provo, and Ogden, with city-wide results for other supported areas. Neighborhood names follow municipal maps and planning resources: [Salt Lake City community boundaries](https://www.slc.gov/mayor/home/community-outreach/community-council-boundaries/), [Provo Neighborhood District Program](https://www.provo.gov/282/Neighborhood-District-Program), [Sandy City area plans](https://sandy.utah.gov/area-master-plans), and [Ogden City Neighborhood Guide](https://bids.ogdencity.com/DocumentCenter/View/8257/Neighborhood-Guide-PDF).
+
+Neighborhood lifestyle ratings and map points are directional editorial estimates. Map points are approximate reference locations, not neighborhood boundaries. Budget ranking uses the parent city's broad price signal, not a current neighborhood-level market estimate. Confirm local details with current sources and your realtor.

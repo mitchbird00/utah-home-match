@@ -59,7 +59,7 @@ Source: [U.S. Census Bureau, Utah incorporated places, 2020 Census](https://tige
 
 ## Try the interactive demo
 
-Open `public/demo.html` directly in a browser to try the client questionnaire and area match results without setting up authentication or a database. The demo uses sample values, stays in the browser, and does not save or send answers. It is a UX preview; the realtor dashboard and persistent client workflows require the configured app services described above.
+Open `public/demo.html` directly in a browser to try the client questionnaire and neighborhood matches without setting up authentication or a database. The demo uses sample values, stays in the browser, and does not save or send answers. It is a UX preview; the realtor dashboard and persistent client workflows require the configured app services described above.
 
 ## Neighborhood suggestions
 
